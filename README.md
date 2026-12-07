@@ -1,4 +1,6 @@
-# Balanced but Misleading? Simulation code
+
+
+# Balanced but Misleading? Effects of Class-Imbalance Corrections on Calibration and Shapley Explanations for SARS-CoV-2 Test Positivity: A Case Study and Plasmode Simulation
 
 Simulation code for the paper *"Balanced but Misleading? A Joint Evaluation of Class-Imbalance Corrections on
 Discrimination, Calibration, and SHAP Explanations"* (Mollazehi, Hussein and Abdel-Salam).
