@@ -23,6 +23,18 @@ all scripts run, but results will differ from those in the paper.
 
 Python 3.10 or later (the analyses were run with Python 3.14):
 
+| Package | Version | Specification |
+| :--- | :--- | :--- |
+| **numpy** | `2.4.6` | Exact (`==`) |
+| **pandas** | `3.0.3` | Exact (`==`) |
+| **scikit-learn** | `1.9.0` | Exact (`==`) |
+| **xgboost** | `3.4.1` | Exact (`==`) |
+| **imbalanced-learn** | `0.14.2` | Exact (`==`) |
+| **scipy** | `1.11` | Minimum (`>=`) |
+| **matplotlib** | `3.8` | Minimum (`>=`) |
+| **joblib** | `1.3` | Minimum (`>=`) |
+| **openpyxl** | `3.1` | Minimum (`>=`) |
+
 ```
 pip install -r requirements.txt
 ```
