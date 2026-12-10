@@ -45,3 +45,4 @@ def check_scenarios():
     if not SCEN_FILE.exists():
         raise SystemExit(f'{SCEN_FILE.name} not found. Run 04_simulation.py first, in the same mode '
                          f'({"QUICK" if QUICK else "FULL"}).')
+
