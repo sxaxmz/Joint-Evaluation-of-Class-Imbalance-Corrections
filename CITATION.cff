@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "This repository contains the plasmode simulation study only: ten class-imbalance strategies (no correction, threshold tuning, class weighting, random undersampling and oversampling, SMOTE, SMOTE-NC and SMOTE with Platt, isotonic or prior-correction recalibration) compared across logistic regression, random forest and XGBoost against a known true model, including exact grouped Shapley values, and the simulation experiments on why oversampling distorts explanations. The real-data analyses are not included."
+title: "Balanced but Misleading? Effects of Class-Imbalance Corrections on Calibration and Shapley Explanations for SARS-CoV-2 Test Positivity: A Case Study and Plasmode Simulation"
+version: 1.0.0
+date-released: 2026-12-11
+authors:
+  - family-names: "Mollazehi"
+    given-names: "Mohammad"
+    orcid: "0000-0001-9906-9718"
+  - family-names: "Hussein"
+    given-names: "Osama"
+    orcid: "0009-0001-3644-4856"
+  - family-names: "Abdel-Salam"
+    given-names: "Abdel-Salam"
+    orcid: "0000-0003-4905-6489"
