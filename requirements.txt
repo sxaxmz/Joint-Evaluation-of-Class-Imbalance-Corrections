@@ -1,4 +1,4 @@
-# Versions used for the published analyses (Python 3.14.6)
+# Versions used for the published analyses (run with Python 3.14.6; Python 3.11 or later required)
 numpy==2.4.6
 pandas==3.0.3
 scikit-learn==1.9.0

@@ -28,6 +28,13 @@ Part 2 saves one file per scenario and model, so an interrupted run continues wh
 """
 import sys, time, platform, warnings
 from pathlib import Path
+import sys as _sys
+try:
+    _CODE = Path(__file__).resolve().parent
+except NameError:                                   # run interactively without a file name
+    _CODE = Path.cwd() / '02_code' if (Path.cwd() / '02_code').exists() else Path.cwd()
+_sys.path.insert(0, str(_CODE))
+import config as cfg                                # shared settings: quick/full mode, data file, workers
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
@@ -44,8 +51,8 @@ N_EXPLAIN, N_BACKGROUND, N_BOOT = 300, 200, 1000      # real data (as in 08 and 
 SIM_SCENARIOS = [2, 11, 20]                           # true AUC 0.55, size 1x, prevalence 2% / 10% / 23%
 SIM_REPS = 100
 SIM_TEST, SIM_EXPLAIN, SIM_BACKGROUND = 20000, 100, 30  # as in 04_simulation.py
-N_WORKERS = 14
-QUICK_TEST = False
+N_WORKERS = cfg.N_WORKERS           # all cores but one (config.py)
+QUICK_TEST = cfg.QUICK               # set in config.py, or with run_all.py --quick / --full
 
 if QUICK_TEST:
     N_SPLITS, N_EXPLAIN, N_BACKGROUND, N_BOOT, SIM_REPS = 2, 40, 20, 100, 4
@@ -58,8 +65,10 @@ sys.path.insert(0, str(ROOT / '02_code'))
 import imbalance_core as core
 import mech_core as mc
 
-DATA = ROOT / '01_data' / 'clean' / 'vitd_covid_analysis.csv'
-TAB, LOG = ROOT / '03_outputs' / 'tables', ROOT / '03_outputs' / 'logs'
+DATA = cfg.DATA                     # original data if present, otherwise the synthetic example
+if __name__ == '__main__':
+    cfg.check_data()
+TAB, LOG = cfg.TAB_DIR, ROOT / '03_outputs' / 'logs'
 SIMDIR = ROOT / '03_outputs' / ('rf_tuned_simulation_quicktest' if QUICK_TEST else 'rf_tuned_simulation')
 for p in (TAB, LOG, SIMDIR):
     p.mkdir(parents=True, exist_ok=True)
@@ -154,7 +163,7 @@ if __name__ == '__main__':
     # =========================================================================
     sim, sim_sum, tuned = pd.DataFrame(), pd.DataFrame(), pd.DataFrame()
     if RUN_SIM:
-        scen = pd.read_csv(TAB / 'sim_scenarios.csv')
+        scen = (cfg.check_scenarios(), pd.read_csv(cfg.SCEN_FILE))[1]
         scen = scen[scen.scenario.isin(SIM_SCENARIOS)]
         encA = core.Encoder(REGIONS).fit(B); encA.raw_range = RAW_RANGE; X_all = encA.onehot(encA.scale(B))
         for sc in scen.to_dict('records'):

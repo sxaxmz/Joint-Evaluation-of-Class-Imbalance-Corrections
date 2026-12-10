@@ -12,7 +12,7 @@ Kept on purpose: age and 25(OH)D are whole numbers and BMI has two decimals, as 
 measurement resolution matters for the mechanism studied in the paper.
 
 Writes: 01_data/synthetic/vitd_covid_analysis.csv
-To run the analysis scripts on it, copy it to 01_data/clean/vitd_covid_analysis.csv (scripts 02 onwards).
+The analysis scripts use it automatically when 01_data/clean/vitd_covid_analysis.csv (original data) is absent.
 """
 from pathlib import Path
 import numpy as np

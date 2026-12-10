@@ -2,7 +2,7 @@ name: imbalance-shap
 channels:
   - conda-forge
 dependencies:
-  - python=3.14.6
+  - python=3.14
   - pip
   - pip:
       - -r requirements.txt

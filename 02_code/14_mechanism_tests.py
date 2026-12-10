@@ -26,6 +26,13 @@ Run time with 14 workers: about 1 h. Run QUICK_TEST = True first (about 5 min).
 """
 import sys, time, platform, warnings, importlib
 from pathlib import Path
+import sys as _sys
+try:
+    _CODE = Path(__file__).resolve().parent
+except NameError:                                   # run interactively without a file name
+    _CODE = Path.cwd() / '02_code' if (Path.cwd() / '02_code').exists() else Path.cwd()
+_sys.path.insert(0, str(_CODE))
+import config as cfg                                # shared settings: quick/full mode, data file, workers
 import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
@@ -42,8 +49,8 @@ SCEN_F = [2, 11, 20]       # + prevalence 23%
 SIM_REPS = 100
 SIM_TEST, SIM_EXPLAIN, SIM_BACKGROUND = 20000, 100, 30
 N_BOOT = 500
-N_WORKERS = 14
-QUICK_TEST = False
+N_WORKERS = cfg.N_WORKERS           # all cores but one (config.py)
+QUICK_TEST = cfg.QUICK               # set in config.py, or with run_all.py --quick / --full
 if QUICK_TEST:
     SIM_REPS, N_BOOT = 3, 50
 
@@ -57,8 +64,10 @@ import sim_core
 import mech_core as mc
 mc = importlib.reload(mc)
 
-DATA = ROOT / '01_data' / 'clean' / 'vitd_covid_analysis.csv'
-TAB, LOG = ROOT / '03_outputs' / 'tables', ROOT / '03_outputs' / 'logs'
+DATA = cfg.DATA                     # original data if present, otherwise the synthetic example
+if __name__ == '__main__':
+    cfg.check_data()
+TAB, LOG = cfg.TAB_DIR, ROOT / '03_outputs' / 'logs'
 OUT = ROOT / '03_outputs' / ('mechanism_tests_quicktest' if QUICK_TEST else 'mechanism_tests')
 for p in (TAB, LOG, OUT):
     p.mkdir(parents=True, exist_ok=True)
@@ -156,7 +165,7 @@ def sim_rep(part, sc, rep, X_all, enc, settings):
 if __name__ == '__main__':
     warnings.filterwarnings('ignore')
     B, y, REGIONS = core.load(DATA, 'pcr')
-    scen = pd.read_csv(TAB / 'sim_scenarios.csv')
+    scen = (cfg.check_scenarios(), pd.read_csv(cfg.SCEN_FILE))[1]
     ENC, XALL = {}, {}
     for ver in ['recorded', 'bmi_coarse']:
         Bv = data_version(B, ver); e = core.Encoder(REGIONS).fit(Bv); e.raw_range = raw_range(Bv)

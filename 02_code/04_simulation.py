@@ -21,6 +21,13 @@ STEP 2: set QUICK_TEST = False, press F5, leave it overnight. Re-running skips s
 """
 import sys, time, platform, warnings
 from pathlib import Path
+import sys as _sys
+try:
+    _CODE = Path(__file__).resolve().parent
+except NameError:                                   # run interactively without a file name
+    _CODE = Path.cwd() / '02_code' if (Path.cwd() / '02_code').exists() else Path.cwd()
+_sys.path.insert(0, str(_CODE))
+import config as cfg                                # shared settings: quick/full mode, data file, workers
 import numpy as np
 import pandas as pd
 from scipy.optimize import brentq
@@ -32,9 +39,9 @@ from joblib import Parallel, delayed
 # =============================================================================
 # SETTINGS
 # =============================================================================
-QUICK_TEST = False               # True: 2 repetitions per scenario + time projection. False: full run.
+QUICK_TEST = cfg.QUICK               # set in config.py, or with run_all.py --quick / --full
 N_REPS = 100                    # repetitions per scenario (full run)
-N_WORKERS = 14                  # parallel workers (you have 16 threads; keep 2 free for Windows)
+N_WORKERS = cfg.N_WORKERS           # all cores but one (config.py)
 PREVALENCES = [0.02, 0.10, 0.23]
 TARGET_AUCS = [0.55, 0.70, 0.85]
 SIZE_MULTIPLES = [0.5, 1.0, 2.0]
@@ -57,9 +64,11 @@ sys.path.insert(0, str(ROOT / '02_code'))
 import imbalance_core as core
 import sim_core
 
-DATA = ROOT / '01_data' / 'clean' / 'vitd_covid_analysis.csv'
-SIM = ROOT / '03_outputs' / ('simulation_quicktest' if QUICK_TEST else 'simulation')
-TAB, FIG, LOG = (ROOT / '03_outputs' / x for x in ('tables', 'figures', 'logs'))
+DATA = cfg.DATA                     # original data if present, otherwise the synthetic example
+if __name__ == '__main__':
+    cfg.check_data()
+SIM = cfg.SIM_DIR
+TAB, FIG, LOG = cfg.TAB_DIR, cfg.FIG_DIR, ROOT / '03_outputs' / 'logs'
 for p in (SIM, TAB, FIG, LOG):
     p.mkdir(parents=True, exist_ok=True)
 PRE = 'simquick_' if QUICK_TEST else 'sim_'

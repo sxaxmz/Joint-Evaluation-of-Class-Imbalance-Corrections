@@ -8,6 +8,13 @@ Writes: 03_outputs/tables/rev_sim_disagreement_check.csv, rev_sim_wrong_by_cutof
 """
 import time
 from pathlib import Path
+import sys as _sys
+try:
+    _CODE = Path(__file__).resolve().parent
+except NameError:                                   # run interactively without a file name
+    _CODE = Path.cwd() / '02_code' if (Path.cwd() / '02_code').exists() else Path.cwd()
+_sys.path.insert(0, str(_CODE))
+import config as cfg                                # shared settings: quick/full mode, data file, workers
 import numpy as np
 import pandas as pd
 
@@ -15,8 +22,8 @@ try:
     ROOT = Path(__file__).resolve().parents[1]
 except NameError:
     ROOT = Path.cwd()
-SIM_DIR = ROOT / '03_outputs' / 'simulation'
-TAB = ROOT / '03_outputs' / 'tables'; TAB.mkdir(parents=True, exist_ok=True)
+SIM_DIR = cfg.SIM_DIR               # simulation or simulation_quicktest, matching the mode
+TAB = cfg.TAB_DIR; TAB.mkdir(parents=True, exist_ok=True)
 MODELS = ['LR', 'RF', 'GB']
 MLAB = {'LR': 'Logistic regression', 'RF': 'Random forest', 'GB': 'XGBoost'}
 FEATS = ['BMI', 'Vitamin D']   # age excluded: its true effect is non-monotone, so a single direction is not a valid target

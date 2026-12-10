@@ -17,6 +17,13 @@ Run with F5 (about 1 minute).
 """
 import sys, itertools
 from pathlib import Path
+import sys as _sys
+try:
+    _CODE = Path(__file__).resolve().parent
+except NameError:                                   # run interactively without a file name
+    _CODE = Path.cwd() / '02_code' if (Path.cwd() / '02_code').exists() else Path.cwd()
+_sys.path.insert(0, str(_CODE))
+import config as cfg                                # shared settings: quick/full mode, data file, workers
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -26,8 +33,8 @@ try:
     ROOT = Path(__file__).resolve().parents[1]
 except NameError:
     ROOT = Path.cwd()
-SIM_DIR = ROOT / '03_outputs' / 'simulation'           # the full run
-TAB, FIG = ROOT / '03_outputs' / 'tables', ROOT / '03_outputs' / 'figures'
+SIM_DIR = cfg.SIM_DIR               # simulation or simulation_quicktest, matching the mode
+TAB, FIG = cfg.TAB_DIR, cfg.FIG_DIR
 for p in (TAB, FIG):
     p.mkdir(parents=True, exist_ok=True)
 MODELS = ['LR', 'RF', 'GB']
