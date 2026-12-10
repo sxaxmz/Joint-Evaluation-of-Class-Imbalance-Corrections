@@ -1,3 +1,6 @@
+[![DOI](https://zenodo.org/badge/github/1485051031.svg)](https://doi.org/10.5281/zenodo.25073099)
+
+
 # Balanced but Misleading? Simulation code
 
 Simulation code for the paper *"Balanced but Misleading? Effects of Class-Imbalance Corrections on Calibration and
